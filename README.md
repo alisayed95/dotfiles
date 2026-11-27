@@ -63,7 +63,7 @@ cargo install --git https://github.com/alisayed95/lsr
 Stow refuses to overwrite existing files, so move any config you already have out of the way first. Link only the packages you want:
 
 ```bash
-stow -d ~/dotfiles -t ~ zsh starship kitty nvim zed karabiner
+stow -d ~/dotfiles -t ~ zsh starship kitty ghostty nvim zed karabiner
 ```
 
 Use `--no-folding` for tmux, so plugins install in `~/.config/tmux/plugins` and not inside this repo:

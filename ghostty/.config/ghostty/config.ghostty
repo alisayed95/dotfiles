@@ -1,0 +1,22 @@
+# Ghostty config — https://ghostty.org/docs/config
+# Reload with Cmd+Shift+, (some options need a new window or restart).
+
+# Theme
+theme = Catppuccin Mocha
+
+# Font (matches kitty)
+font-family = Hack Nerd Font Mono
+font-size = 14
+
+# Scrollback, in bytes (Ghostty limits by size, not by lines)
+scrollback-limit = 10000000
+
+# Window
+window-padding-x = 8
+window-padding-y = 8
+macos-titlebar-style = tabs
+
+# Treat Option as Alt, so the Alt+Left/Right word bindings in .zshrc work
+macos-option-as-alt = true
+
+shell-integration = zsh
