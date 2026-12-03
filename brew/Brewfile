@@ -33,12 +33,3 @@ brew "zoxide"
 brew "anomalyco/tap/opencode-v2", trusted: true
 # Terminal-based AI coding assistant
 cask "claude-code"
-cask "font-hack-nerd-font"
-vscode "anysphere.remote-containers"
-vscode "anysphere.remote-ssh"
-vscode "dbaeumer.vscode-eslint"
-vscode "eamodio.gitlens"
-vscode "esbenp.prettier-vscode"
-vscode "ms-vscode.theme-materialkit"
-vscode "pkief.material-icon-theme"
-vscode "vscodevim.vim"
