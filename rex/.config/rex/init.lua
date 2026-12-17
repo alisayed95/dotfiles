@@ -7,7 +7,8 @@ rex.bind("ctrl+s>h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+s>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+s>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+s>l", "pane.focus", { direction = "right" })
-rex.bind("ctrl+s>s", "session.switch")
+require("choose_tree")
+rex.bind("ctrl+s>s", "choose_tree")                     -- s  choose-tree, in the palette (choose_tree.lua)
 
 -- tmux defaults (not in tmux.conf), on the ctrl+s prefix
 rex.bind("ctrl+s>c", "client.tab.new")
