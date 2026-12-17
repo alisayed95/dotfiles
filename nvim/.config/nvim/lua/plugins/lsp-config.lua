@@ -34,7 +34,7 @@ return {
 				"tsc",
 				"pyright",
 				"gopls",
-				"kotlin_language_server",
+				"kotlin_lsp",
 				"rust_analyzer",
 			})
 			vim.api.nvim_create_autocmd("LspAttach", {
