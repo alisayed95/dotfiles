@@ -1,3 +1,4 @@
 .DS_Store
 karabiner/.config/karabiner/automatic_backups/
 zed/.config/zed/prompts/
+nvim/.config/nvim/lazy-lock.json
