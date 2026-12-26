@@ -10,6 +10,17 @@ return {
 		require("neo-tree").setup({
 			window = {
 				position = "left",
+				mappings = {
+					-- quick_jump defaults to <C-s>, which is the tmux prefix
+					["<C-s>"] = "none",
+					["J"] = {
+						"quick_jump",
+						config = {
+							on_jump = "open_or_toggle",
+							jump_labels = "jfkdlsahgnuvrbytmiceoxwpqz",
+						},
+					},
+				},
 			},
 			filesystem = {
         -- hijack_netrw_behavior = "disabled",
