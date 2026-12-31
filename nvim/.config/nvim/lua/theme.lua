@@ -138,8 +138,23 @@ local function watch()
   end)
 end
 
+-- Wavy underline for errors and warnings, keeping each theme's own colours
+local function wavy_diagnostics()
+  for _, level in ipairs({ "Error", "Warn", "Info", "Hint" }) do
+    local group = "DiagnosticUnderline" .. level
+    local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+    hl.sp = hl.sp or vim.api.nvim_get_hl(0, { name = "Diagnostic" .. level, link = false }).fg
+    hl.underline, hl.undercurl, hl.cterm = nil, true, { undercurl = true }
+    vim.api.nvim_set_hl(0, group, hl)
+  end
+end
+
 -- Called from init.lua once lazy.nvim has loaded the plugins
 function M.setup()
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = vim.api.nvim_create_augroup("wavy-diagnostics", { clear = true }),
+    callback = wavy_diagnostics,
+  })
   set_colorscheme(M.read().colorscheme)
   watch()
 end

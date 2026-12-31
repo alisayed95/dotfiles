@@ -19,6 +19,22 @@ return {
 	{
 		"neovim/nvim-lspconfig",
 		config = function()
+			-- show errors at the end of the line, worst first, with icons in the gutter
+			vim.diagnostic.config({
+				underline = true,
+				update_in_insert = false,
+				severity_sort = true,
+				virtual_text = { spacing = 4, source = "if_many", prefix = "●" },
+				signs = {
+					text = {
+						[vim.diagnostic.severity.ERROR] = " ",
+						[vim.diagnostic.severity.WARN] = " ",
+						[vim.diagnostic.severity.HINT] = " ",
+						[vim.diagnostic.severity.INFO] = " ",
+					},
+				},
+			})
+
 			-- server defaults (cmd, filetypes, root) come from nvim-lspconfig's lsp/*.lua
 			vim.lsp.config("*", {
 				capabilities = require("cmp_nvim_lsp").default_capabilities(),
@@ -48,7 +64,8 @@ return {
 
 					local fzf = require("fzf-lua")
 					map("gd",fzf.lsp_definitions, "[G]oto [D]efinition")
-					map("gr", fzf.lsp_references, "[G]oto [R]eferences")
+					-- nowait: Neovim has its own grn, gra, grr... so gr would pause for a second
+					vim.keymap.set("n", "gr", fzf.lsp_references, { buffer = event.buf, nowait = true, desc = "LSP: [G]oto [R]eferences" })
 					map("gI", fzf.lsp_implementations, "[G]oto [I]mplementation")
 					vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, { buffer = event.buf, desc = "Code action" })
 					map("<leader>cA", function()
