@@ -25,6 +25,6 @@ vim.keymap.set("v", "<leader>av", function()
   vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "n", false)
 end, {desc= 'Copy selection for opencode'})
 
-vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float)
+vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 
 vim.keymap.set("x", "<leader>y", '"+y', { desc = "Copy selection to clipboard" })

@@ -23,6 +23,6 @@ return {
         null_ls.builtins.diagnostics.ktlint,
 			},
 		})
-		vim.keymap.set("n", "<leader>f", vim.lsp.buf.format, {})
+		vim.keymap.set({ "n", "x" }, "<leader>cf", vim.lsp.buf.format, { desc = "Format" })
 	end,
 }
