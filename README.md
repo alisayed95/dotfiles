@@ -10,7 +10,7 @@ Most packages work on both. `brew`, `karabiner` and `fish/mac.fish` are for the 
 |---|---|---|
 | [`fish`](fish/.config/fish/config.fish) | [fish](https://fishshell.com) | `fzf`, `zoxide`, `mise` and `lsr`, plus a Mac-only [`mac.fish`](fish/mac.fish) |
 | [`starship`](starship/.config/starship.toml) | [Starship](https://starship.rs) | Custom prompt |
-| [`kitty`](kitty/.config/kitty/kitty.conf) | [kitty](https://sw.kovidgoyal.net/kitty/) | Hack Nerd Font and Catppuccin Mocha |
+| [`ghostty`](ghostty/.config/ghostty/config.ghostty) | [Ghostty](https://ghostty.org) | Hack Nerd Font, Catppuccin Mocha and tabs in the title bar |
 | [`tmux`](tmux/.config/tmux/tmux.conf) | [tmux](https://github.com/tmux/tmux) | Rounded status bar, per-program window icons and a colored session list |
 | [`rex`](rex/.config/rex/init.lua) | [Rex](https://www.superlogical.com/rex) | Keybindings migrated from tmux (`Ctrl-s` prefix) |
 | [`nvim`](nvim/.config/nvim/init.lua) | [Neovim](https://neovim.io) | [lazy.nvim](https://github.com/folke/lazy.nvim), LSP, completion, Treesitter, Neo-tree and Yazi |
@@ -39,7 +39,7 @@ Review the [Brewfile](brew/Brewfile) first, then run:
 brew bundle --file=~/dotfiles/brew/Brewfile
 ```
 
-kitty, Zed and Karabiner-Elements aren't in the Brewfile. Install the ones you want separately.
+Ghostty, Zed and Karabiner-Elements aren't in the Brewfile. Install the ones you want separately.
 
 **3. Install lsr**
 
@@ -54,7 +54,7 @@ cargo install --git https://github.com/alisayed95/lsr
 Stow refuses to overwrite existing files, so move any config you already have out of the way first. Link only the packages you want:
 
 ```bash
-stow -d ~/dotfiles -t ~ starship kitty ghostty rex nvim zed karabiner
+stow -d ~/dotfiles -t ~ starship ghostty rex nvim zed karabiner
 ```
 
 Use `--no-folding` for fish and tmux, so the files they write for themselves stay out of this repo:
@@ -108,5 +108,5 @@ set -gx MY_TOKEN "..."
 The files in your home folder are symlinks into this repo, so edit them as usual and commit from `~/dotfiles`. To remove a package's links:
 
 ```bash
-stow -d ~/dotfiles -t ~ -D kitty
+stow -d ~/dotfiles -t ~ -D ghostty
 ```
