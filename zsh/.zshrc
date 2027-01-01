@@ -15,9 +15,6 @@ export PATH=/opt/homebrew/bin:$PATH
 
 export PATH=/usr/local/bin:$PATH
 
- export NVM_DIR=~/.nvm
- [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-
 bindkey -e
 bindkey "^[[1;3C" forward-word                  # Key Alt + Right
 bindkey "^[[1;3D" backward-word                 # Key Alt + Left
@@ -65,14 +62,12 @@ zd() {
   fi
 }
 
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+# mise: Java, Node and pnpm versions, switched per project
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 
 # Created by `pipx` on 2025-07-14 05:32:39
 export PATH="$PATH:$HOME/.local/bin"
 
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local

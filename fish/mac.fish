@@ -9,6 +9,9 @@ fish_add_path --global /opt/homebrew/bin /usr/local/bin
 set -gx PNPM_HOME ~/Library/pnpm
 fish_add_path --global $PNPM_HOME
 
+# mise (Java, Node... versions) needs nothing here: Homebrew's mise
+# turns itself on in every fish, scripts included.
+
 # Only for shells you type in, not for scripts
 if status is-interactive
     # Hide the welcome message
@@ -22,7 +25,4 @@ if status is-interactive
 
     # Smart cd: "cd dotf" jumps to ~/dotfiles once you've been there
     type -q zoxide; and zoxide init fish --cmd cd | source
-
-    # Node, Python, Java... versions per project
-    type -q mise; and mise activate fish | source
 end
