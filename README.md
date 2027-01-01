@@ -103,7 +103,7 @@ The prefix is `Ctrl-s`.
 
 ## Private settings
 
-fish also loads `~/.config/fish/local.fish` if it exists. That file isn't in this repo, so it's the place for tokens and machine-specific settings:
+fish also loads any file in `~/.config/fish/conf.d`, such as `conf.d/local.fish`. That file isn't in this repo, so it's the place for tokens and machine-specific settings:
 
 ```fish
 set -gx MY_TOKEN "..."
