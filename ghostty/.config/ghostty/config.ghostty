@@ -16,7 +16,7 @@ window-padding-x = 8
 window-padding-y = 8
 macos-titlebar-style = tabs
 
-# Treat Option as Alt, so the Alt+Left/Right word bindings in .zshrc work
+# Treat Option as Alt, so fish's Alt+Left/Right word jumps work
 macos-option-as-alt = true
 
 shell-integration = fish

@@ -6,7 +6,7 @@ My macOS terminal setup, themed with [Catppuccin Mocha](https://catppuccin.com) 
 
 | Package | Config for | Highlights |
 |---|---|---|
-| [`zsh`](zsh/.zshrc) | [Oh My Zsh](https://ohmyz.sh) | Autosuggestions, syntax highlighting, `fzf`, `zoxide` and `lsr` |
+| [`fish`](fish/.config/fish/config.fish) | [fish](https://fishshell.com) | `fzf`, `zoxide`, `mise` and `lsr`, plus a Mac-only [`mac.fish`](fish/mac.fish) |
 | [`starship`](starship/.config/starship.toml) | [Starship](https://starship.rs) | Custom prompt |
 | [`kitty`](kitty/.config/kitty/kitty.conf) | [kitty](https://sw.kovidgoyal.net/kitty/) | Hack Nerd Font and Catppuccin Mocha |
 | [`tmux`](tmux/.config/tmux/tmux.conf) | [tmux](https://github.com/tmux/tmux) | Rounded status bar, per-program window icons and a colored session list |
@@ -39,21 +39,9 @@ brew bundle --file=~/dotfiles/brew/Brewfile
 
 kitty, Zed and Karabiner-Elements aren't in the Brewfile. Install the ones you want separately.
 
-**3. Install the zsh extras**
+**3. Install lsr**
 
-```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
-```
-
-```bash
-git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
-```
-
-```bash
-git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
-```
-
-`.zshrc` aliases `ls` to [`lsr`](https://github.com/alisayed95/lsr), my own Rust replacement for `colorls`. Cargo comes with the Brewfile's `rust`:
+fish runs [`lsr`](https://github.com/alisayed95/lsr) for `ls`. It's my own Rust replacement for `colorls`. Cargo comes with the Brewfile's `rust`:
 
 ```bash
 cargo install --git https://github.com/alisayed95/lsr
@@ -64,13 +52,25 @@ cargo install --git https://github.com/alisayed95/lsr
 Stow refuses to overwrite existing files, so move any config you already have out of the way first. Link only the packages you want:
 
 ```bash
-stow -d ~/dotfiles -t ~ zsh starship kitty ghostty rex nvim zed karabiner
+stow -d ~/dotfiles -t ~ starship kitty ghostty rex nvim zed karabiner
 ```
 
-Use `--no-folding` for tmux, so plugins install in `~/.config/tmux/plugins` and not inside this repo:
+Use `--no-folding` for fish and tmux, so the files they write for themselves stay out of this repo:
 
 ```bash
-stow -d ~/dotfiles -t ~ --no-folding tmux
+stow -d ~/dotfiles -t ~ --no-folding fish tmux
+```
+
+On the Mac, also link `mac.fish`, which adds Homebrew and the prompt:
+
+```bash
+mkdir -p ~/.config/fish/conf.d && ln -s ~/dotfiles/fish/mac.fish ~/.config/fish/conf.d/mac.fish
+```
+
+Then make fish your login shell, and reopen your terminal:
+
+```bash
+echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells && chsh -s /opt/homebrew/bin/fish
 ```
 
 **5. Install the tmux plugins**
@@ -93,10 +93,10 @@ The prefix is `Ctrl-s`.
 
 ## Private settings
 
-`.zshrc` also loads `~/.zshrc.local` if it exists. That file isn't in this repo, so it's the place for tokens and machine-specific settings:
+fish also loads `~/.config/fish/local.fish` if it exists. That file isn't in this repo, so it's the place for tokens and machine-specific settings:
 
-```bash
-export MY_TOKEN="..."
+```fish
+set -gx MY_TOKEN "..."
 ```
 
 ## Using it
