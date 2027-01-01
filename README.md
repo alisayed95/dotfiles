@@ -57,10 +57,16 @@ Stow refuses to overwrite existing files, so move any config you already have ou
 stow -d ~/dotfiles -t ~ starship ghostty rex nvim zed karabiner
 ```
 
-Use `--no-folding` for fish and tmux, so the files they write for themselves stay out of this repo:
+For fish, create `~/.config/fish` first. Stow then links `functions/` and `config/` as whole folders, so adding or removing a file in the repo takes effect right away, while the files fish writes for itself stay out of this repo:
 
 ```bash
-stow -d ~/dotfiles -t ~ --no-folding fish tmux
+mkdir -p ~/.config/fish && stow -d ~/dotfiles -t ~ fish
+```
+
+Use `--no-folding` for tmux, so plugins install in `~/.config/tmux/plugins` and not inside this repo:
+
+```bash
+stow -d ~/dotfiles -t ~ --no-folding tmux
 ```
 
 On the Mac, also link `mac.fish`, which adds Homebrew and the prompt:
