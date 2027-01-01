@@ -1,6 +1,8 @@
 # dotfiles
 
-My macOS terminal setup, themed with [Catppuccin Mocha](https://catppuccin.com) and managed with [GNU Stow](https://www.gnu.org/software/stow/).
+My terminal setup for macOS and Linux ([Omarchy](https://omarchy.org)), themed with [Catppuccin Mocha](https://catppuccin.com) and managed with [GNU Stow](https://www.gnu.org/software/stow/).
+
+Most packages work on both. `brew`, `karabiner` and `fish/mac.fish` are for the Mac only.
 
 ## What's inside
 
@@ -13,15 +15,15 @@ My macOS terminal setup, themed with [Catppuccin Mocha](https://catppuccin.com) 
 | [`rex`](rex/.config/rex/init.lua) | Rex | Keybindings migrated from tmux (`Ctrl-s` prefix) |
 | [`nvim`](nvim/.config/nvim/init.lua) | [Neovim](https://neovim.io) | [lazy.nvim](https://github.com/folke/lazy.nvim), LSP, completion, Treesitter, Neo-tree and Yazi |
 | [`zed`](zed/.config/zed/settings.json) | [Zed](https://zed.dev) | Settings, keymap and tasks |
-| [`karabiner`](karabiner/.config/karabiner/karabiner.json) | [Karabiner-Elements](https://karabiner-elements.pqrs.org) | Caps Lock is Esc when tapped and Control when held |
-| [`brew`](brew/Brewfile) | [Homebrew](https://brew.sh) | The tools I install on a new machine |
+| [`karabiner`](karabiner/.config/karabiner/karabiner.json) | [Karabiner-Elements](https://karabiner-elements.pqrs.org) | Mac only. Caps Lock is Esc when tapped and Control when held |
+| [`brew`](brew/Brewfile) | [Homebrew](https://brew.sh) | Mac only. The tools I install on a new Mac |
 
 ## Install
 
 > [!WARNING]
 > These are my personal settings, and the Brewfile installs everything in it, including tools you may not want. Read through them first and keep what you like.
 
-These steps assume [Homebrew](https://brew.sh) is already installed.
+The steps are written for the Mac and assume [Homebrew](https://brew.sh) is already installed. On Linux, install the same tools with your package manager, skip step 2, and skip the Mac-only parts of step 4.
 
 **1. Clone the repo**
 
@@ -72,6 +74,8 @@ Then make fish your login shell, and reopen your terminal:
 ```bash
 echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells && chsh -s /opt/homebrew/bin/fish
 ```
+
+On Linux, fish is usually in `/etc/shells` already, so `chsh -s /usr/bin/fish` is enough.
 
 **5. Install the tmux plugins**
 
