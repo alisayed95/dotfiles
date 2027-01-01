@@ -12,7 +12,7 @@ Most packages work on both. `brew`, `karabiner` and `fish/mac.fish` are for the 
 | [`starship`](starship/.config/starship.toml) | [Starship](https://starship.rs) | Custom prompt |
 | [`kitty`](kitty/.config/kitty/kitty.conf) | [kitty](https://sw.kovidgoyal.net/kitty/) | Hack Nerd Font and Catppuccin Mocha |
 | [`tmux`](tmux/.config/tmux/tmux.conf) | [tmux](https://github.com/tmux/tmux) | Rounded status bar, per-program window icons and a colored session list |
-| [`rex`](rex/.config/rex/init.lua) | Rex | Keybindings migrated from tmux (`Ctrl-s` prefix) |
+| [`rex`](rex/.config/rex/init.lua) | [Rex](https://www.superlogical.com/rex) | Keybindings migrated from tmux (`Ctrl-s` prefix) |
 | [`nvim`](nvim/.config/nvim/init.lua) | [Neovim](https://neovim.io) | [lazy.nvim](https://github.com/folke/lazy.nvim), LSP, completion, Treesitter, Neo-tree and Yazi |
 | [`zed`](zed/.config/zed/settings.json) | [Zed](https://zed.dev) | Settings, keymap and tasks |
 | [`karabiner`](karabiner/.config/karabiner/karabiner.json) | [Karabiner-Elements](https://karabiner-elements.pqrs.org) | Mac only. Caps Lock is Esc when tapped and Control when held |
