@@ -7,10 +7,18 @@ vim.opt.nu = true
 vim.opt.relativenumber = true
 vim.opt.updatetime = 100
 vim.g.mapleader = " "
-vim.g.skip_ts_context_commentstring_module = true
 
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+-- Move the selected lines. Runs the command directly instead of typing ":",
+-- which would flash the floating command line.
+local function move_selection(target)
+  return function()
+    vim.cmd("normal! \27") -- leave visual mode so '< and '> are set
+    pcall(vim.cmd, "'<,'>move " .. target) -- fails harmlessly at the top or bottom
+    vim.cmd("normal! gv=gv")
+  end
+end
+vim.keymap.set("x", "J", move_selection("'>+1"), { desc = "Move selection down" })
+vim.keymap.set("x", "K", move_selection("'<-2"), { desc = "Move selection up" })
 
 vim.keymap.set("n", "<leader>yp", function()
   vim.fn.setreg("+", vim.fn.expand("%:p:."))

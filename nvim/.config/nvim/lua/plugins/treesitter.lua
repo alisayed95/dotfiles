@@ -5,6 +5,9 @@ return {
   lazy = false,
   build = ":TSUpdate",
   config = function()
+    -- installs what's missing, does nothing otherwise (needs the tree-sitter CLI)
+    require("nvim-treesitter").install({ "javascript", "typescript", "tsx" })
+
     -- start treesitter for any filetype with an installed parser
     vim.api.nvim_create_autocmd("FileType", {
       group = vim.api.nvim_create_augroup("treesitter-start", { clear = true }),
