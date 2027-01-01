@@ -14,3 +14,7 @@ if status is-interactive
     source $dir/abbr.fish
     source $dir/startup.fish
 end
+
+# This machine only: work settings, secrets. Not in the repo.
+set -l local_config $__fish_config_dir/local.fish
+test -f $local_config; and source $local_config
