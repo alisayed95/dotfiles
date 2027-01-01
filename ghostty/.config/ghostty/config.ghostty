@@ -19,4 +19,4 @@ macos-titlebar-style = tabs
 # Treat Option as Alt, so the Alt+Left/Right word bindings in .zshrc work
 macos-option-as-alt = true
 
-shell-integration = zsh
+shell-integration = fish
